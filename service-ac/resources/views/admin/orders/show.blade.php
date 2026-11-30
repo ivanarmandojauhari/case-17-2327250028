@@ -58,8 +58,12 @@
                     <form method="POST" action="{{ route('admin.orders.approve', $order) }}">
                         @csrf
                         <div class="mb-2">
-                            <label class="form-label small">Estimasi Biaya (Rp)</label>
-                            <input type="number" step="0.01" min="0" name="estimated_cost" value="{{ old('estimated_cost') }}" class="form-control" required>
+                            <label class="form-label small">Estimasi Biaya</label>
+                            <div class="input-group">
+                                <span class="input-group-text" style="background: var(--bg-deep); border-color: var(--border); color: var(--cream);">Rp</span>
+                                <input type="text" inputmode="numeric" name="estimated_cost" value="{{ old('estimated_cost') }}" class="form-control money-input" placeholder="300.000" required>
+                            </div>
+                            <div class="form-text">Ketik angka biasa atau singkatan: <code>300rb</code>, <code>1.5jt</code>.</div>
                         </div>
                         <div class="mb-2">
                             <label class="form-label small">Catatan (opsional)</label>

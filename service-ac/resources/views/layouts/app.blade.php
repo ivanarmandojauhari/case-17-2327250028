@@ -347,6 +347,61 @@
                 bootstrap.Alert.getOrCreateInstance(el).close();
             });
         }, 6000);
+
+        // Rupiah input mask: format "300000" -> "300.000", accept "300rb" / "1.5jt" shorthand
+        (function () {
+            const formatIDR = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+            const parseShortcut = (raw) => {
+                let s = String(raw).trim().toLowerCase().replace(/\s+/g, '');
+                let mult = 1;
+                if (/(rb|ribu|k)$/.test(s))        { mult = 1_000;       s = s.replace(/(rb|ribu|k)$/, ''); }
+                else if (/(jt|juta|m)$/.test(s))   { mult = 1_000_000;   s = s.replace(/(jt|juta|m)$/, ''); }
+                else if (/(mlr|milyar|b)$/.test(s)){ mult = 1_000_000_000; s = s.replace(/(mlr|milyar|b)$/, ''); }
+                s = s.replace(/\./g, '').replace(',', '.');
+                const n = parseFloat(s);
+                return isNaN(n) ? '' : Math.round(n * mult);
+            };
+
+            const apply = (input) => {
+                if (input.dataset.moneyBound) return;
+                input.dataset.moneyBound = '1';
+
+                if (input.value) {
+                    const digits = String(input.value).replace(/\D/g, '');
+                    if (digits) input.value = formatIDR(digits);
+                }
+
+                input.addEventListener('input', () => {
+                    const digits = input.value.replace(/\D/g, '');
+                    input.value = digits ? formatIDR(digits) : '';
+                });
+
+                input.addEventListener('blur', () => {
+                    if (/[a-z]/i.test(input.value)) {
+                        const n = parseShortcut(input.value);
+                        input.value = n === '' ? '' : formatIDR(n);
+                    }
+                });
+
+                const form = input.closest('form');
+                if (form && !form.dataset.moneyFormBound) {
+                    form.dataset.moneyFormBound = '1';
+                    form.addEventListener('submit', () => {
+                        form.querySelectorAll('.money-input').forEach(i => {
+                            if (/[a-z]/i.test(i.value)) {
+                                const n = parseShortcut(i.value);
+                                i.value = n === '' ? '' : String(n);
+                            } else {
+                                i.value = i.value.replace(/\./g, '');
+                            }
+                        });
+                    });
+                }
+            };
+
+            document.querySelectorAll('.money-input').forEach(apply);
+        })();
     </script>
     @stack('scripts')
 </body>

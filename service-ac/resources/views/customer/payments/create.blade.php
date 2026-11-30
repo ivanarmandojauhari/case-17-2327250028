@@ -37,7 +37,11 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label">Jumlah Dibayar</label>
-                            <input type="number" step="0.01" name="amount" value="{{ old('amount', $order->estimated_cost) }}" class="form-control @error('amount') is-invalid @enderror" required>
+                            <div class="input-group">
+                                <span class="input-group-text" style="background: var(--bg-deep); border-color: var(--border); color: var(--cream);">Rp</span>
+                                <input type="text" inputmode="numeric" name="amount" value="{{ old('amount', $order->estimated_cost) }}" class="form-control money-input @error('amount') is-invalid @enderror" placeholder="300.000" required>
+                            </div>
+                            <div class="form-text">Ketik angka biasa atau singkatan: <code>300rb</code>, <code>1.5jt</code>.</div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Metode Pembayaran</label>
