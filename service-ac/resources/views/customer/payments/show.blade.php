@@ -15,6 +15,11 @@
     <div class="row g-4">
         <div class="col-lg-7">
             <div class="card card-stats p-4">
+                @include('partials.payment-status-alert', [
+                    'payment' => $payment,
+                    'audience' => 'customer',
+                    'retryUrl' => route('customer.payments.create', $payment->order),
+                ])
                 <dl class="row mb-0">
                     <dt class="col-sm-4">Status</dt>
                     <dd class="col-sm-8"><span class="badge {{ $payment->statusBadge() }}">{{ ucfirst($payment->status) }}</span></dd>
@@ -30,19 +35,7 @@
                     <dd class="col-sm-8">{{ $payment->account_number ?? '-' }}</dd>
                     <dt class="col-sm-4">Tanggal</dt>
                     <dd class="col-sm-8">{{ optional($payment->paid_at)->format('d M Y H:i') ?? '-' }}</dd>
-                    @if($payment->admin_note)
-                        <dt class="col-sm-4">Catatan Admin</dt>
-                        <dd class="col-sm-8"><div class="alert alert-info py-2 mb-0">{{ $payment->admin_note }}</div></dd>
-                    @endif
                 </dl>
-
-                @if($payment->status === 'rejected')
-                    <div class="mt-3">
-                        <a href="{{ route('customer.payments.create', $payment->order) }}" class="btn btn-warning">
-                            <i class="bi bi-arrow-repeat me-1"></i> Kirim Ulang Konfirmasi
-                        </a>
-                    </div>
-                @endif
             </div>
         </div>
         <div class="col-lg-5">

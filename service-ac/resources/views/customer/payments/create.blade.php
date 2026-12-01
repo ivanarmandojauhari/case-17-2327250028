@@ -8,6 +8,10 @@
 
 @section('content')
     <h3 class="fw-bold mb-4"><i class="bi bi-cash-coin me-2"></i>Konfirmasi Pembayaran</h3>
+    <div class="alert alert-info d-flex align-items-start gap-2" role="status">
+        <i class="bi bi-info-circle-fill mt-1"></i>
+        <div>Nominal pembayaran mengikuti estimasi admin. Setelah konfirmasi dikirim, pembayaran menunggu verifikasi admin.</div>
+    </div>
 
     <div class="row g-4">
         <div class="col-lg-5">
@@ -39,9 +43,9 @@
                             <label class="form-label">Jumlah Dibayar</label>
                             <div class="input-group">
                                 <span class="input-group-text" style="background: var(--bg-deep); border-color: var(--border); color: var(--cream);">Rp</span>
-                                <input type="text" inputmode="numeric" name="amount" value="{{ old('amount', $order->estimated_cost) }}" class="form-control money-input @error('amount') is-invalid @enderror" placeholder="300.000" required>
+                                <input type="text" value="{{ number_format((float) $order->estimated_cost, 0, ',', '.') }}" class="form-control" readonly aria-describedby="payment-amount-help">
                             </div>
-                            <div class="form-text">Ketik angka biasa atau singkatan: <code>300rb</code>, <code>1.5jt</code>.</div>
+                            <div id="payment-amount-help" class="form-text">Jumlah pembayaran mengikuti estimasi yang ditetapkan admin dan tidak dapat diubah.</div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Metode Pembayaran</label>

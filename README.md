@@ -7,21 +7,21 @@
 
 | | |
 |---|---|
-| Nama | Wilfrida Sisilia |
+| Nama | Ivan Armando Jauhari |
 | NPM | 2327250028 |
 | Case | 17: Jasa Service AC |
 
 ## Deskripsi Aplikasi
 
-**ServiceAC** adalah aplikasi web pemesanan jasa service AC berbasis Laravel 13.
+**ServiceAC** adalah aplikasi web pemesanan jasa service AC berbasis Laravel 12.
 Aplikasi menghubungkan **Pelanggan** yang membutuhkan perawatan AC (cuci, isi freon,
 bongkar pasang, perbaikan, maintenance rutin) dengan **Admin** yang memverifikasi
 pendaftaran akun, pemesanan, dan pembayaran.
 
 Studi kasus ini memodelkan proses bisnis end-to-end: pelanggan mendaftar akun
 → admin verifikasi → pelanggan melakukan pemesanan jasa service → admin
-memverifikasi dan memberi estimasi biaya → pelanggan upload bukti pembayaran →
-admin verifikasi pembayaran → teknisi mengerjakan service → selesai.
+memverifikasi dan memberi estimasi biaya → pelanggan membayar sesuai estimasi →
+admin memverifikasi pembayaran → pesanan dikerjakan → selesai.
 
 ## Fitur Utama
 
@@ -31,32 +31,33 @@ admin verifikasi pembayaran → teknisi mengerjakan service → selesai.
 - [x] Pemesanan jasa service AC lengkap dengan upload foto kondisi AC
 - [x] Melihat daftar & detail status pemesanan
 - [x] Pembatalan pemesanan yang masih pending
-- [x] Konfirmasi pembayaran dengan upload bukti transfer
+- [x] Konfirmasi pembayaran menggunakan nominal estimasi admin dan upload bukti
 - [x] Melihat daftar pengumuman (lengkap dengan gambar & video YouTube)
+- [x] Melihat foto pilihan layanan dan video panduan lokal di halaman beranda
 
 **Admin**
 - [x] Login & logout
 - [x] Verifikasi pendaftaran akun pelanggan (terima/tolak + alasan)
 - [x] Verifikasi pemesanan jasa service (terima dengan estimasi biaya / tolak)
-- [x] Mengubah status pesanan (dikerjakan / selesai)
+- [x] Mengubah status pesanan sesuai alur: disetujui → dikerjakan → selesai; pekerjaan dimulai setelah pembayaran disetujui
 - [x] Verifikasi pembayaran (terima/tolak + catatan)
 - [x] CRUD pengumuman (tambah, ubah, hapus, draft/publish)
 
 **Fitur Umum**
 - [x] Autentikasi & otorisasi berbasis role (middleware `role:admin|customer`)
-- [x] Alert notification (sukses, error, warning, info) menggunakan Bootstrap
-- [x] Multimedia: gambar (upload) & video (iframe YouTube) pada pengumuman
+- [x] Alert Bootstrap untuk status pembayaran (menunggu, disetujui, ditolak), alasan penolakan, dan kirim ulang konfirmasi
+- [x] Multimedia: gambar & video YouTube pada pengumuman, foto layanan dan video MP4 lokal di beranda
 - [x] Halaman error kustom 403 / 404
 
 ## Spesifikasi Teknis
 
 | Komponen | Versi / Keterangan |
 |---|---|
-| PHP | ^8.3 |
-| Laravel | ^13.17 |
+| PHP | ^8.2 |
+| Laravel | ^12.0 (terpasang: 12.74.0) |
 | Database | MySQL 5.7+ / 8.x (4 tabel domain: `users`, `announcements`, `orders`, `payments`) |
 | Framework CSS | Bootstrap 5.3.3 (via CDN) + Bootstrap Icons 1.11.3 |
-| Multimedia | Image upload (Laravel Storage) & YouTube embed |
+| Multimedia | Upload gambar (Laravel Storage), embed YouTube pengumuman, foto layanan & video MP4 lokal di beranda |
 | VCS | Git & GitHub |
 
 ## Struktur Database
@@ -80,7 +81,7 @@ Relasi:
 
 ### Persyaratan
 
-- PHP 8.3 atau lebih tinggi (ekstensi: `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `gd`)
+- PHP 8.2 atau lebih tinggi (ekstensi: `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`)
 - Composer 2.x
 - MySQL 5.7+ (atau MariaDB 10.4+)
 - Git
@@ -89,7 +90,7 @@ Relasi:
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/wilfridasisilia/case-17-2327250028.git
+git clone https://github.com/ivanarmandojauhari/case-17-2327250028.git
 cd case-17-2327250028/service-ac
 
 # 2. Install dependency PHP
@@ -134,60 +135,26 @@ Disediakan oleh seeder `DatabaseSeeder`:
 ## Dependensi
 
 **Composer (produksi)**
-- `laravel/framework` ^13.17 — Framework PHP utama
-- `laravel/tinker` ^3.0 — REPL untuk Laravel
+- `laravel/framework` ^12.0 — Framework PHP utama
+- `laravel/tinker` ^2.9 — REPL untuk Laravel
 
 **Composer (dev)**
 - `fakerphp/faker` — Data dummy untuk factory & seeder
-- `laravel/pail`, `laravel/pint`, `nunomaduro/collision`, `mockery/mockery`, `phpunit/phpunit`
+- `laravel/pail`, `laravel/pint`, `nunomaduro/collision`, `mockery/mockery`, `phpunit/phpunit` — logging, formatting, debugging, mocking, dan testing
 
 **Frontend (via CDN)**
 - Bootstrap 5.3.3 — framework CSS utama
 - Bootstrap Icons 1.11.3 — ikon
 
-## Struktur Direktori Penting
-
-```
-service-ac/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/
-│   │   │   ├── Admin/           # Dashboard, verifikasi user/order/payment, kelola announcement
-│   │   │   ├── Auth/            # Login & Register
-│   │   │   └── Customer/        # Dashboard, order, payment, announcement
-│   │   └── Middleware/
-│   │       ├── EnsureUserRole.php
-│   │       └── EnsureCustomerApproved.php
-│   └── Models/                  # User, Order, Payment, Announcement
-├── database/
-│   ├── migrations/              # 4 migration domain + tabel Laravel bawaan
-│   └── seeders/DatabaseSeeder.php
-├── resources/views/
-│   ├── admin/                   # View admin
-│   ├── auth/                    # Login, register, status pendaftaran
-│   ├── customer/                # View pelanggan
-│   ├── errors/                  # 403, 404
-│   ├── layouts/app.blade.php
-│   └── partials/                # Navbar, sidebar admin/customer, alert
-└── routes/web.php
-```
+**Frontend (build tooling)**
+- Vite, Tailwind CSS 4, dan Laravel Vite Plugin — tersedia untuk proses build aset frontend
 
 ## Penggunaan AI
 
-| Tools AI | Dipakai untuk | Catatan |
+| Tools AI | Dipakai untuk | Link percakapan |
 |---|---|---|
-| Claude Code | Scaffolding migration, controller, view, middleware, dan dokumentasi | Semua kode ditinjau dan diuji manual oleh asesi |
+| Claude Code | Scaffolding migration, controller, view, middleware, dan dokumentasi | Belum tersedia |
 
-## Catatan Demonstrasi
+## Screenshot
 
-Fokus demonstrasi aplikasi web sesuai DIT asesmen:
-
-1. **Database** — 4 tabel domain + tabel sistem Laravel; relasi `users ↔ orders ↔ payments`.
-2. **Framework & library** — Laravel 13 + Bootstrap 5 (CDN).
-3. **Fungsionalitas** — autentikasi, otorisasi role-based, CRUD lengkap, upload media, alert notification, embed video.
-4. **Repositori & dokumentasi** — tersedia di GitHub beserta `README.md` ini.
-
-## Lisensi
-
-Proyek ini dibuat untuk kebutuhan asesmen kompetensi LSP UMDP dan tidak ditujukan
-untuk penggunaan komersial.
+Screenshot halaman utama belum disertakan.

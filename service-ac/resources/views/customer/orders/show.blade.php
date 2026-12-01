@@ -48,6 +48,11 @@
             @if($order->payment)
                 <div class="card card-stats p-4 mt-4">
                     <h5 class="fw-bold mb-3"><i class="bi bi-credit-card me-2"></i>Pembayaran</h5>
+                    @include('partials.payment-status-alert', [
+                        'payment' => $order->payment,
+                        'audience' => 'customer',
+                        'retryUrl' => route('customer.payments.create', $order),
+                    ])
                     <dl class="row mb-0">
                         <dt class="col-sm-4">Status</dt>
                         <dd class="col-sm-8"><span class="badge {{ $order->payment->statusBadge() }}">{{ ucfirst($order->payment->status) }}</span></dd>
@@ -55,10 +60,6 @@
                         <dd class="col-sm-8">Rp {{ number_format((float) $order->payment->amount, 0, ',', '.') }}</dd>
                         <dt class="col-sm-4">Metode</dt>
                         <dd class="col-sm-8">{{ ucfirst(str_replace('_', ' ', $order->payment->payment_method)) }}</dd>
-                        @if($order->payment->admin_note)
-                            <dt class="col-sm-4">Catatan Admin</dt>
-                            <dd class="col-sm-8"><div class="alert alert-warning py-2 mb-0">{{ $order->payment->admin_note }}</div></dd>
-                        @endif
                     </dl>
                     <div class="mt-3">
                         <a href="{{ route('customer.payments.show', $order->payment) }}" class="btn btn-sm btn-outline-primary">Lihat Detail Pembayaran</a>

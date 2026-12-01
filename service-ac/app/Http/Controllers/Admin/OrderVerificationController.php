@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Models\Payment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -65,6 +66,24 @@ class OrderVerificationController extends Controller
         $data = $request->validate([
             'status' => ['required', 'in:in_progress,completed'],
         ]);
+
+        if (! $order->payment()->where('status', Payment::STATUS_APPROVED)->exists()) {
+            return back()->withErrors([
+                'status' => 'Pembayaran harus disetujui sebelum layanan dapat dikerjakan.',
+            ]);
+        }
+
+        $nextStatus = match ($order->getAttribute('status')) {
+            Order::STATUS_APPROVED => Order::STATUS_IN_PROGRESS,
+            Order::STATUS_IN_PROGRESS => Order::STATUS_COMPLETED,
+            default => null,
+        };
+
+        if ($data['status'] !== $nextStatus) {
+            return back()->withErrors([
+                'status' => 'Perubahan status tidak sesuai dengan tahap pesanan saat ini.',
+            ]);
+        }
 
         $order->update(['status' => $data['status']]);
 

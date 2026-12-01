@@ -13,6 +13,10 @@
         <div class="col-lg-7">
             <div class="card card-stats p-4">
                 <h4 class="fw-bold mb-3">Pembayaran #{{ $payment->id }}</h4>
+                @include('partials.payment-status-alert', [
+                    'payment' => $payment,
+                    'audience' => 'admin',
+                ])
                 <dl class="row mb-0">
                     <dt class="col-sm-4">Pesanan</dt>
                     <dd class="col-sm-8"><a href="{{ route('admin.orders.show', $payment->order) }}">{{ $payment->order->order_code }}</a></dd>
@@ -23,10 +27,6 @@
                     <dt class="col-sm-4">Rekening</dt><dd class="col-sm-8">{{ $payment->account_number ?? '-' }}</dd>
                     <dt class="col-sm-4">Tanggal</dt><dd class="col-sm-8">{{ optional($payment->paid_at)->format('d M Y H:i') ?? '-' }}</dd>
                     <dt class="col-sm-4">Status</dt><dd class="col-sm-8"><span class="badge {{ $payment->statusBadge() }}">{{ ucfirst($payment->status) }}</span></dd>
-                    @if($payment->admin_note)
-                        <dt class="col-sm-4">Catatan Admin</dt>
-                        <dd class="col-sm-8"><div class="alert alert-info py-2 mb-0">{{ $payment->admin_note }}</div></dd>
-                    @endif
                 </dl>
             </div>
         </div>

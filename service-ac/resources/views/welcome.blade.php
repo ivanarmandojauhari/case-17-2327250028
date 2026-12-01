@@ -43,11 +43,6 @@
                     <div class="thumb-chip"><i class="bi bi-tools"></i></div>
                     <div class="thumb-chip"><i class="bi bi-gear"></i></div>
                 </div>
-                <div class="mt-3 d-flex gap-2">
-                    <span style="width:6px;height:6px;background:var(--cream);border-radius:50%;opacity:1;"></span>
-                    <span style="width:6px;height:6px;background:var(--cream);border-radius:50%;opacity:0.4;"></span>
-                    <span style="width:6px;height:6px;background:var(--cream);border-radius:50%;opacity:0.4;"></span>
-                </div>
             </div>
             <div class="col-lg-5">
                 <div class="media-frame">
@@ -66,20 +61,20 @@
         <div class="row g-4">
             @php
                 $services = [
-                    ['icon' => 'bi-droplet-half', 'name' => 'Cuci AC', 'desc' => 'Pembersihan menyeluruh indoor + outdoor unit.'],
-                    ['icon' => 'bi-snow',          'name' => 'Isi Freon', 'desc' => 'Pengisian freon R32 / R410A sesuai standar.'],
-                    ['icon' => 'bi-tools',         'name' => 'Bongkar Pasang', 'desc' => 'Pindah lokasi / pasang unit baru.'],
-                    ['icon' => 'bi-gear-wide-connected', 'name' => 'Perbaikan', 'desc' => 'Diagnosa & perbaikan AC bermasalah.'],
+                    ['image' => 'images/services/cuci-ac.jpg', 'name' => 'Cuci AC', 'desc' => 'Pembersihan menyeluruh indoor + outdoor unit.'],
+                    ['image' => 'images/services/isi-freon.jpg', 'name' => 'Isi Freon', 'desc' => 'Pengisian freon R32 / R410A sesuai standar.'],
+                    ['image' => 'images/services/bongkar-pasang.jpg', 'name' => 'Bongkar Pasang', 'desc' => 'Pindah lokasi / pasang unit baru.'],
+                    ['image' => 'images/services/perbaikan.jpg', 'name' => 'Perbaikan', 'desc' => 'Diagnosa & perbaikan AC bermasalah.'],
                 ];
             @endphp
             @foreach($services as $s)
                 <div class="col-sm-6 col-lg-3">
-                    <div class="card p-4 text-center h-100">
-                        <div class="mb-3" style="font-size: 2.6rem; color: var(--cream);">
-                            <i class="bi {{ $s['icon'] }}"></i>
+                    <div class="card text-center h-100 overflow-hidden">
+                        <img src="{{ asset($s['image']) }}" alt="{{ $s['name'] }}" class="w-100" style="height: 180px; object-fit: cover;">
+                        <div class="p-4">
+                            <h5 class="fw-bold mb-2">{{ $s['name'] }}</h5>
+                            <p class="text-muted small mb-0">{{ $s['desc'] }}</p>
                         </div>
-                        <h5 class="fw-bold mb-2">{{ $s['name'] }}</h5>
-                        <p class="text-muted small mb-0">{{ $s['desc'] }}</p>
                     </div>
                 </div>
             @endforeach
@@ -102,7 +97,10 @@
                 </div>
                 <div class="col-md-6">
                     <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow" style="border: 1px solid var(--border);">
-                        <iframe src="https://www.youtube.com/embed/BRjIISyRA_M" title="Panduan Service AC" allowfullscreen></iframe>
+                        <video controls playsinline preload="metadata" title="Panduan Service AC">
+                            <source src="{{ asset('videos/gemini_generated_video_6e640dac.mp4') }}" type="video/mp4">
+                            Browser Anda tidak mendukung pemutaran video.
+                        </video>
                     </div>
                 </div>
             </div>

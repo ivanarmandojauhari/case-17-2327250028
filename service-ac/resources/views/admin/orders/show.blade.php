@@ -83,17 +83,36 @@
                         <button class="btn btn-danger w-100"><i class="bi bi-x-circle me-1"></i>Tolak</button>
                     </form>
                 </div>
-            @elseif(in_array($order->status, ['approved','in_progress']))
+            @elseif(in_array($order->status, ['approved', 'in_progress']) && $order->payment?->status === 'approved')
                 <div class="card card-stats p-3">
                     <h6 class="fw-bold">Ubah Status</h6>
                     <form method="POST" action="{{ route('admin.orders.updateStatus', $order) }}">
                         @csrf
                         <select name="status" class="form-select mb-2" required>
-                            <option value="in_progress" {{ $order->status === 'in_progress' ? 'selected' : '' }}>Dikerjakan</option>
-                            <option value="completed">Selesai</option>
+                            @if($order->status === 'approved')
+                                <option value="in_progress">Dikerjakan</option>
+                            @else
+                                <option value="completed">Selesai</option>
+                            @endif
                         </select>
+                        @error('status')
+                            <div class="text-danger small mb-2">{{ $message }}</div>
+                        @enderror
                         <button class="btn btn-primary w-100"><i class="bi bi-arrow-repeat me-1"></i>Perbarui</button>
                     </form>
+                </div>
+            @elseif(in_array($order->status, ['approved', 'in_progress']))
+                <div class="card card-stats p-3">
+                    <h6 class="fw-bold">Status Belum Bisa Diperbarui</h6>
+                    <div class="text-muted small">
+                        @if(!$order->payment)
+                            Menunggu pelanggan mengirim konfirmasi pembayaran.
+                        @elseif($order->payment->status === 'pending')
+                            Menunggu admin menyetujui pembayaran.
+                        @else
+                            Pembayaran ditolak. Menunggu pelanggan mengirim ulang konfirmasi pembayaran.
+                        @endif
+                    </div>
                 </div>
             @endif
         </div>

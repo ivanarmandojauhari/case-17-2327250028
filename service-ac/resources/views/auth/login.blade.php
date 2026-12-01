@@ -40,12 +40,6 @@
                     </p>
                 </form>
 
-                <hr class="my-4">
-                <div class="small text-muted">
-                    <strong style="color: var(--cream);">Akun demo:</strong><br>
-                    Admin: <code>admin@serviceac.test</code> / <code>password</code><br>
-                    Pelanggan: <code>customer@serviceac.test</code> / <code>password</code>
-                </div>
             </div>
         </div>
     </div>

@@ -41,14 +41,23 @@ class PaymentController extends Controller
     {
         abort_unless($order->user_id === $request->user()->id, 403);
 
+        if (! in_array($order->status, [Order::STATUS_APPROVED, Order::STATUS_IN_PROGRESS, Order::STATUS_COMPLETED], true)) {
+            abort(403, 'Pesanan belum disetujui oleh admin.');
+        }
+
+        if ($order->payment && $order->payment->status !== Payment::STATUS_REJECTED) {
+            return redirect()->route('customer.orders.show', $order)
+                ->with('info', 'Konfirmasi pembayaran untuk pesanan ini sudah ada.');
+        }
+
         $data = $request->validate([
-            'amount' => ['required', 'numeric', 'min:1'],
             'payment_method' => ['required', 'string', 'in:transfer_bank,e_wallet,tunai'],
             'bank_name' => ['nullable', 'string', 'max:50'],
             'account_number' => ['nullable', 'string', 'max:50'],
             'payment_proof' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
         ]);
 
+        $data['amount'] = $order->estimated_cost;
         $data['payment_proof'] = $request->file('payment_proof')->store('payment_proofs', 'public');
         $data['order_id'] = $order->id;
         $data['user_id'] = $request->user()->id;
