@@ -23,6 +23,9 @@
                     <dt class="col-sm-4">Jenis Layanan</dt>
                     <dd class="col-sm-8">{{ ucfirst(str_replace('_', ' ', $order->service_type)) }}</dd>
 
+                    <dt class="col-sm-4">Tipe AC</dt>
+                    <dd class="col-sm-8">{{ $order->acTypeLabel() }}</dd>
+
                     <dt class="col-sm-4">Merek AC</dt>
                     <dd class="col-sm-8">{{ $order->ac_brand ?? '-' }} ({{ $order->ac_unit_count }} unit)</dd>
 

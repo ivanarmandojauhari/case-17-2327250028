@@ -27,10 +27,17 @@ class Order extends Model
         'perbaikan' => 'Perbaikan',
     ];
 
+    public const AC_TYPES = [
+        'split' => 'Split',
+        'cassette' => 'Cassette',
+        'standing' => 'Standing',
+    ];
+
     protected $fillable = [
         'order_code',
         'user_id',
         'service_type',
+        'tipe_ac',
         'ac_brand',
         'ac_unit_count',
         'problem_description',
@@ -77,5 +84,10 @@ class Order extends Model
     {
         return self::SERVICE_TYPES[$this->service_type]
             ?? ucfirst(str_replace('_', ' ', $this->service_type));
+    }
+
+    public function acTypeLabel(): string
+    {
+        return self::AC_TYPES[$this->tipe_ac] ?? '-';
     }
 }

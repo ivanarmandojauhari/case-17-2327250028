@@ -20,6 +20,7 @@
                 <dl class="row small mb-0">
                     <dt class="col-5">Kode</dt><dd class="col-7">{{ $order->order_code }}</dd>
                     <dt class="col-5">Jenis</dt><dd class="col-7">{{ ucfirst(str_replace('_', ' ', $order->service_type)) }}</dd>
+                    <dt class="col-5">Tipe AC</dt><dd class="col-7">{{ $order->acTypeLabel() }}</dd>
                     <dt class="col-5">Estimasi</dt><dd class="col-7 fw-bold text-primary">Rp {{ number_format((float) $order->estimated_cost, 0, ',', '.') }}</dd>
                     <dt class="col-5">Jadwal</dt><dd class="col-7">{{ $order->scheduled_at->format('d M Y H:i') }}</dd>
                 </dl>

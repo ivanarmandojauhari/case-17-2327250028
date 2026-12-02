@@ -58,7 +58,7 @@
                     <a href="{{ route('customer.orders.show', $order) }}" class="d-flex justify-content-between align-items-center border-bottom py-2 text-decoration-none text-dark">
                         <div>
                             <div class="fw-semibold">{{ $order->order_code }}</div>
-                            <small class="text-muted">{{ ucfirst(str_replace('_', ' ', $order->service_type)) }} &middot; {{ $order->scheduled_at->format('d M Y H:i') }}</small>
+                            <small class="text-muted">{{ ucfirst(str_replace('_', ' ', $order->service_type)) }} &middot; {{ $order->acTypeLabel() }} &middot; {{ $order->scheduled_at->format('d M Y H:i') }}</small>
                         </div>
                         <span class="badge {{ $order->statusBadge() }}">{{ ucfirst(str_replace('_', ' ', $order->status)) }}</span>
                     </a>

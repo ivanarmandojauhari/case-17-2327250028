@@ -58,17 +58,18 @@
                 <div class="table-responsive">
                     <table class="table table-sm align-middle mb-0">
                         <thead class="table-light">
-                            <tr><th>Kode</th><th>Pelanggan</th><th>Status</th></tr>
+                            <tr><th>Kode</th><th>Pelanggan</th><th>Tipe AC</th><th>Status</th></tr>
                         </thead>
                         <tbody>
                             @forelse($latestOrders as $order)
                                 <tr>
                                     <td><a href="{{ route('admin.orders.show', $order) }}">{{ $order->order_code }}</a></td>
                                     <td>{{ $order->user->name }}</td>
+                                    <td>{{ $order->acTypeLabel() }}</td>
                                     <td><span class="badge {{ $order->statusBadge() }}">{{ ucfirst(str_replace('_', ' ', $order->status)) }}</span></td>
                                 </tr>
                             @empty
-                                <tr><td colspan="3" class="text-center text-muted">Belum ada pesanan.</td></tr>
+                                <tr><td colspan="4" class="text-center text-muted">Belum ada pesanan.</td></tr>
                             @endforelse
                         </tbody>
                     </table>

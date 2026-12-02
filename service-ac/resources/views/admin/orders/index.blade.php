@@ -23,6 +23,7 @@
                         <th>Kode</th>
                         <th>Pelanggan</th>
                         <th>Jenis</th>
+                        <th>Tipe AC</th>
                         <th>Jadwal</th>
                         <th>Estimasi</th>
                         <th>Status</th>
@@ -35,6 +36,7 @@
                             <td class="fw-semibold">{{ $order->order_code }}</td>
                             <td>{{ $order->user->name }}</td>
                             <td>{{ $order->serviceTypeLabel() }}</td>
+                            <td>{{ $order->acTypeLabel() }}</td>
                             <td>{{ $order->scheduled_at->format('d M Y H:i') }}</td>
                             <td>Rp {{ number_format((float) $order->estimated_cost, 0, ',', '.') }}</td>
                             <td><span class="badge {{ $order->statusBadge() }}">{{ ucfirst(str_replace('_', ' ', $order->status)) }}</span></td>
@@ -43,7 +45,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="7" class="text-center text-muted py-4">Tidak ada data.</td></tr>
+                        <tr><td colspan="8" class="text-center text-muted py-4">Tidak ada data.</td></tr>
                     @endforelse
                 </tbody>
             </table>

@@ -21,6 +21,7 @@
                     <tr>
                         <th>Kode</th>
                         <th>Jenis</th>
+                        <th>Tipe AC</th>
                         <th>Jadwal</th>
                         <th>Estimasi</th>
                         <th>Status</th>
@@ -32,6 +33,7 @@
                         <tr>
                             <td class="fw-semibold">{{ $order->order_code }}</td>
                             <td>{{ ucfirst(str_replace('_', ' ', $order->service_type)) }}</td>
+                            <td>{{ $order->acTypeLabel() }}</td>
                             <td>{{ $order->scheduled_at->format('d M Y H:i') }}</td>
                             <td>Rp {{ number_format((float) $order->estimated_cost, 0, ',', '.') }}</td>
                             <td><span class="badge {{ $order->statusBadge() }}">{{ ucfirst(str_replace('_', ' ', $order->status)) }}</span></td>
@@ -48,7 +50,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6" class="text-center text-muted py-4">Belum ada pesanan. Klik tombol "Pesan Service Baru" untuk mulai memesan.</td></tr>
+                        <tr><td colspan="7" class="text-center text-muted py-4">Belum ada pesanan. Klik tombol "Pesan Service Baru" untuk mulai memesan.</td></tr>
                     @endforelse
                 </tbody>
             </table>

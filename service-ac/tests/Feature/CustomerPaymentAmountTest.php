@@ -30,6 +30,7 @@ class CustomerPaymentAmountTest extends TestCase
             'order_code' => 'ORD-TEST123',
             'user_id' => $customer->id,
             'service_type' => 'cuci_ac',
+            'tipe_ac' => 'cassette',
             'ac_unit_count' => 1,
             'problem_description' => 'AC tidak dingin',
             'service_address' => 'Alamat pelanggan',
@@ -37,6 +38,12 @@ class CustomerPaymentAmountTest extends TestCase
             'estimated_cost' => 400000,
             'status' => Order::STATUS_APPROVED,
         ]);
+
+        $this->actingAs($customer)
+            ->get(route('customer.payments.create', $order))
+            ->assertOk()
+            ->assertSee('Tipe AC')
+            ->assertSee('Cassette');
 
         $response = $this->actingAs($customer)->post(route('customer.payments.store', $order), [
             'amount' => 1,
@@ -58,7 +65,9 @@ class CustomerPaymentAmountTest extends TestCase
 
         $this->actingAs($customer)
             ->get(route('customer.payments.show', $payment))
-            ->assertSee('Konfirmasi pembayaran telah dikirim dan menunggu verifikasi admin.');
+            ->assertSee('Konfirmasi pembayaran telah dikirim dan menunggu verifikasi admin.')
+            ->assertSee('Tipe AC')
+            ->assertSee('Cassette');
 
         $admin = User::create([
             'name' => 'Test Admin',
@@ -70,7 +79,9 @@ class CustomerPaymentAmountTest extends TestCase
 
         $this->actingAs($admin)
             ->get(route('admin.payments.show', $payment))
-            ->assertSee('Konfirmasi pembayaran ini menunggu verifikasi Anda.');
+            ->assertSee('Konfirmasi pembayaran ini menunggu verifikasi Anda.')
+            ->assertSee('Tipe AC')
+            ->assertSee('Cassette');
 
         $payment->update([
             'status' => Payment::STATUS_REJECTED,

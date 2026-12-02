@@ -20,6 +20,7 @@
                 <dl class="row mb-0">
                     <dt class="col-sm-4">Pesanan</dt>
                     <dd class="col-sm-8"><a href="{{ route('admin.orders.show', $payment->order) }}">{{ $payment->order->order_code }}</a></dd>
+                    <dt class="col-sm-4">Tipe AC</dt><dd class="col-sm-8">{{ $payment->order->acTypeLabel() }}</dd>
                     <dt class="col-sm-4">Pelanggan</dt><dd class="col-sm-8">{{ $payment->user->name }} ({{ $payment->user->email }})</dd>
                     <dt class="col-sm-4">Jumlah</dt><dd class="col-sm-8 fw-bold">Rp {{ number_format((float) $payment->amount, 0, ',', '.') }}</dd>
                     <dt class="col-sm-4">Metode</dt><dd class="col-sm-8">{{ ucfirst(str_replace('_', ' ', $payment->payment_method)) }}</dd>

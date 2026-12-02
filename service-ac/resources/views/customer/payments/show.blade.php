@@ -25,6 +25,8 @@
                     <dd class="col-sm-8"><span class="badge {{ $payment->statusBadge() }}">{{ ucfirst($payment->status) }}</span></dd>
                     <dt class="col-sm-4">Kode Pesanan</dt>
                     <dd class="col-sm-8"><a href="{{ route('customer.orders.show', $payment->order) }}">{{ $payment->order->order_code }}</a></dd>
+                    <dt class="col-sm-4">Tipe AC</dt>
+                    <dd class="col-sm-8">{{ $payment->order->acTypeLabel() }}</dd>
                     <dt class="col-sm-4">Jumlah</dt>
                     <dd class="col-sm-8 fw-bold">Rp {{ number_format((float) $payment->amount, 0, ',', '.') }}</dd>
                     <dt class="col-sm-4">Metode</dt>

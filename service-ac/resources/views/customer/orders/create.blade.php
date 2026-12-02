@@ -14,7 +14,7 @@
             @csrf
 
             <div class="row g-3">
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <label class="form-label">Jenis Layanan</label>
                     <select name="service_type" class="form-select @error('service_type') is-invalid @enderror" required>
                         <option value="">-- Pilih layanan --</option>
@@ -24,6 +24,15 @@
                     </select>
                 </div>
                 <div class="col-md-4">
+                    <label class="form-label">Tipe AC</label>
+                    <select name="tipe_ac" class="form-select @error('tipe_ac') is-invalid @enderror" required>
+                        <option value="">-- Pilih tipe AC --</option>
+                        @foreach(\App\Models\Order::AC_TYPES as $value => $label)
+                            <option value="{{ $value }}" {{ old('tipe_ac') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-2">
                     <label class="form-label">Merek AC</label>
                     <input type="text" name="ac_brand" value="{{ old('ac_brand') }}" class="form-control @error('ac_brand') is-invalid @enderror" placeholder="Daikin, Panasonic, dll.">
                 </div>

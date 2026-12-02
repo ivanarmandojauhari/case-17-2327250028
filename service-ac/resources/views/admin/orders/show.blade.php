@@ -17,6 +17,7 @@
                     <dt class="col-sm-4">Pelanggan</dt><dd class="col-sm-8">{{ $order->user->name }} ({{ $order->user->email }})</dd>
                     <dt class="col-sm-4">Telepon</dt><dd class="col-sm-8">{{ $order->user->phone }}</dd>
                     <dt class="col-sm-4">Jenis</dt><dd class="col-sm-8">{{ $order->serviceTypeLabel() }}</dd>
+                    <dt class="col-sm-4">Tipe AC</dt><dd class="col-sm-8">{{ $order->acTypeLabel() }}</dd>
                     <dt class="col-sm-4">Merek / Unit</dt><dd class="col-sm-8">{{ $order->ac_brand ?? '-' }} / {{ $order->ac_unit_count }} unit</dd>
                     <dt class="col-sm-4">Jadwal</dt><dd class="col-sm-8">{{ $order->scheduled_at->format('d M Y H:i') }}</dd>
                     <dt class="col-sm-4">Alamat</dt><dd class="col-sm-8">{{ $order->service_address }}</dd>

@@ -31,6 +31,7 @@ class OrderController extends Controller
     {
         $data = $request->validate([
             'service_type' => ['required', 'string', Rule::in(array_keys(Order::SERVICE_TYPES))],
+            'tipe_ac' => ['required', 'string', Rule::in(array_keys(Order::AC_TYPES))],
             'ac_brand' => ['nullable', 'string', 'max:50'],
             'ac_unit_count' => ['required', 'integer', 'min:1', 'max:50'],
             'problem_description' => ['required', 'string', 'max:1000'],
