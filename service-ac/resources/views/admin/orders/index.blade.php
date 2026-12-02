@@ -34,7 +34,7 @@
                         <tr>
                             <td class="fw-semibold">{{ $order->order_code }}</td>
                             <td>{{ $order->user->name }}</td>
-                            <td>{{ ucfirst(str_replace('_', ' ', $order->service_type)) }}</td>
+                            <td>{{ $order->serviceTypeLabel() }}</td>
                             <td>{{ $order->scheduled_at->format('d M Y H:i') }}</td>
                             <td>Rp {{ number_format((float) $order->estimated_cost, 0, ',', '.') }}</td>
                             <td><span class="badge {{ $order->statusBadge() }}">{{ ucfirst(str_replace('_', ' ', $order->status)) }}</span></td>

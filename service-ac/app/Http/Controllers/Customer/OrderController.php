@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class OrderController extends Controller
@@ -29,7 +30,7 @@ class OrderController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'service_type' => ['required', 'string', 'in:cuci_ac,isi_freon,bongkar_pasang,perbaikan_umum,maintenance_rutin'],
+            'service_type' => ['required', 'string', Rule::in(array_keys(Order::SERVICE_TYPES))],
             'ac_brand' => ['nullable', 'string', 'max:50'],
             'ac_unit_count' => ['required', 'integer', 'min:1', 'max:50'],
             'problem_description' => ['required', 'string', 'max:1000'],

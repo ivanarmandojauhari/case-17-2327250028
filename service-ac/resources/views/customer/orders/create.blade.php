@@ -18,11 +18,9 @@
                     <label class="form-label">Jenis Layanan</label>
                     <select name="service_type" class="form-select @error('service_type') is-invalid @enderror" required>
                         <option value="">-- Pilih layanan --</option>
-                        <option value="cuci_ac" {{ old('service_type') == 'cuci_ac' ? 'selected' : '' }}>Cuci AC</option>
-                        <option value="isi_freon" {{ old('service_type') == 'isi_freon' ? 'selected' : '' }}>Isi Freon</option>
-                        <option value="bongkar_pasang" {{ old('service_type') == 'bongkar_pasang' ? 'selected' : '' }}>Bongkar Pasang</option>
-                        <option value="perbaikan_umum" {{ old('service_type') == 'perbaikan_umum' ? 'selected' : '' }}>Perbaikan Umum</option>
-                        <option value="maintenance_rutin" {{ old('service_type') == 'maintenance_rutin' ? 'selected' : '' }}>Maintenance Rutin</option>
+                        @foreach(\App\Models\Order::SERVICE_TYPES as $value => $label)
+                            <option value="{{ $value }}" {{ old('service_type') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-md-4">

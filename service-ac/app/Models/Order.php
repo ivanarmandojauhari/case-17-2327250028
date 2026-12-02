@@ -12,10 +12,20 @@ class Order extends Model
     use HasFactory;
 
     public const STATUS_PENDING = 'pending';
+
     public const STATUS_APPROVED = 'approved';
+
     public const STATUS_REJECTED = 'rejected';
+
     public const STATUS_IN_PROGRESS = 'in_progress';
+
     public const STATUS_COMPLETED = 'completed';
+
+    public const SERVICE_TYPES = [
+        'cuci_ac' => 'Cuci AC',
+        'isi_freon' => 'Isi Freon',
+        'perbaikan' => 'Perbaikan',
+    ];
 
     protected $fillable = [
         'order_code',
@@ -61,5 +71,11 @@ class Order extends Model
             self::STATUS_COMPLETED => 'bg-success',
             default => 'bg-secondary',
         };
+    }
+
+    public function serviceTypeLabel(): string
+    {
+        return self::SERVICE_TYPES[$this->service_type]
+            ?? ucfirst(str_replace('_', ' ', $this->service_type));
     }
 }
